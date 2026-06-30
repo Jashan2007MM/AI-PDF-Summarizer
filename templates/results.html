@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+</head>
+<body>
+
+<h1>Search Results</h1>
+
+<p>
+Question: {{ question }}
+</p>
+
+{% if results %}
+
+    {% for result in results %}
+
+        <h3>{{ result.filename }}</h3>
+
+        <pre>
+{{ result.content[:1000] }}
+        </pre>
+
+        <hr>
+
+    {% endfor %}
+
+{% else %}
+
+<p>No matching notes found.</p>
+
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Notes</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">AI Study Assistant</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/upload">Upload</a>
+            <a href="/ask">Ask AI</a>
+            <a href="/summary">Summary</a>
+            <a href="/mcq">MCQs</a>
+            <a href="/notes">Notes</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h1 class="page-title">
+            Upload Study Notes
+        </h1>
+
+        <div class="card-box">
+
+            {% if message %}
+                <h3>{{ message }}</h3>
+                <br>
+            {% endif %}
+
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+
+                <label>Select PDF File</label>
+
+                <br><br>
+
+                <input
+                    type="file"
+                    name="file"
+                    accept=".pdf"
+                    required
+                >
+
+                <br><br>
+
+                <button class="btn" type="submit">
+                    Upload PDF
+                </button>
+
+            </form>
+
+        </div>
+
+        {% if extracted_text %}
+
+        <h2 class="page-title">
+            Extracted Text
+        </h2>
+
+        <div class="text-box">
+
+            <pre>{{ extracted_text }}</pre>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Notes</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">AI Study Assistant</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/upload">Upload</a>
+            <a href="/ask">Ask AI</a>
+            <a href="/summary">Summary</a>
+            <a href="/mcq">MCQs</a>
+            <a href="/notes">Notes</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h1 class="page-title">
+            Saved Notes
+        </h1>
+
+        {% if notes %}
+
+            {% for note in notes %}
+
+            <div class="card-box">
+
+                <h3>
+                    📄 {{ note[1] }}
+                </h3>
+
+                <br>
+
+                <div class="text-box">
+
+                    <pre>
+{{ note[2][:800] }}
+                    </pre>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="card-box">
+
+                <h3>No Notes Found</h3>
+
+                <br>
+
+                <p>
+                    Upload your first PDF to get started.
+                </p>
+
+                <br>
+
+                <a href="/upload">
+                    <button class="btn">
+                        Upload Notes
+                    </button>
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
